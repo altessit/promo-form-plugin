@@ -1,0 +1,9 @@
+/* App.css - Minimal styles */
+.App {
+    min-height: 100vh;
+}
+
+/* Hide Emergent badge */
+#emergent-badge {
+    display: none !important;
+}

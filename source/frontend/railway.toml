@@ -1,0 +1,16 @@
+[build]
+builder = "NIXPACKS"
+
+[build.nixpacksPlan.phases.setup]
+nixPkgs = ["nodejs-18_x", "yarn"]
+
+[build.nixpacksPlan.phases.install]
+cmds = ["yarn install"]
+
+[build.nixpacksPlan.phases.build]
+cmds = ["yarn build"]
+
+[deploy]
+startCommand = "npx serve -s build -l ${PORT:-3000}"
+healthcheckPath = "/"
+healthcheckTimeout = 100
